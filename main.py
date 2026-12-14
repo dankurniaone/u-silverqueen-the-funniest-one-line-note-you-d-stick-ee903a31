@@ -1,16 +1,18 @@
 import os
 
-NOTE = (
-    "Morning, love. I hid the last banana in your bag so the kids "
-    "think we ran out. We're criminals now, eat it in the car."
+LINE = (
+    "Day 214 of you stealing my hoodie: keep it. "
+    "I hid the spare from you, which means you'll be wearing it by Friday."
 )
 
 
 def main():
-    out_dir = "/output"
+    assert 1 <= len(LINE) <= 140
+    assert "\n" not in LINE and "  " not in LINE
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(NOTE)
+        f.write(LINE)
 
 
 if __name__ == "__main__":
